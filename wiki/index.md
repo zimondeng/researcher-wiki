@@ -26,6 +26,8 @@
 | [Freqtrade](projects/freqtrade.md) | 2026-12-27 | 加密货币交易机器人：回测、优化、模拟盘与实盘；经 CCXT（统一交易所接口库）下单。本次不接入实盘。 |
 | [TradingAgents](projects/tradingagents.md) | 2026-12-27 | TypeScript 多智能体投研终端：股票/宏观/量化/风控等角色经工具取数并本地计算；源码未见交易所下单。 |
 
+| [LayerFS](projects/layerfs.md) | 2026-12-27 | 给 AI Agent（能自己调用工具干活的程序）用的版本化文件系统：直接文件写入每次形成一个提交，挂载工作区的改动要显式提交，历史共享在 SQLite（嵌入式数据库）或 PostgreSQL（可多台机器共用的数据库）里。 |
+
 ## 其他
 
 - [操作记录](log.md)

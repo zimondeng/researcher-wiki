@@ -16,6 +16,7 @@
 - [系统架构图](../assets/dnd-kit/architecture.png)
 - [流程图](../assets/dnd-kit/flow.png)
 - [时序图](../assets/dnd-kit/sequence.png)
+- [分模块技术栈图](../assets/dnd-kit/tech-stack.png)
 
 ![系统架构图](../assets/dnd-kit/architecture.png)
 
@@ -25,14 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 抽象层 | 拖拽生命周期与实体注册 | 与渲染框架无关的会话模型 | 同一套模型可接多框架 |
-| 几何与碰撞 | 形状、距离、碰撞策略 | 独立算法包 | 算法可单测 |
-| 页面层 | 指针传感器与页面实体 | 接到真实页面 | 把抽象变成可拖可放 |
-| 框架绑定 | React 等绑定与排序辅助 | 应用侧接入点 | 无样式，预览自绘 |
-| 形式化辅助 | 关键生命周期有模型检查脚本 | 辅助校验复杂时序 | 不只靠单元测试 |
-| 存储 | 内存会话；业务列表在应用侧 | 拖拽过程 | 库不替你持久化 |
+模块划分与[系统架构图](../assets/dnd-kit/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/dnd-kit.md)。
+
+[分模块技术栈图](../assets/dnd-kit/tech-stack.png)
+
+![分模块技术栈图](../assets/dnd-kit/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

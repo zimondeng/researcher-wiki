@@ -16,6 +16,7 @@
 - [系统架构图](../assets/embla-carousel/architecture.png)
 - [流程图](../assets/embla-carousel/flow.png)
 - [时序图](../assets/embla-carousel/sequence.png)
+- [分模块技术栈图](../assets/embla-carousel/tech-stack.png)
 
 ![系统架构图](../assets/embla-carousel/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 核心引擎 | 纯 TypeScript，无运行时依赖 | 拖拽、对齐、循环、进度 | 与框架解耦 |
-| 引擎模块 | 拖拽、滚动体、动画、插件管理等 | 拆分滚动职责 | 内核可测、可扩展 |
-| 插件 | 自动播放等独立包 | 按需增强 | 核心保持精简 |
-| 框架适配 | React 等适配包 | 用钩子接入框架 | 界面仍由用户渲染 |
-| 存储 | 引擎内存 + 页面位移，无数据库 | 轮播瞬时状态 | 不持久化滑动位置 |
+模块划分与[系统架构图](../assets/embla-carousel/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/embla-carousel.md)。
+
+[分模块技术栈图](../assets/embla-carousel/tech-stack.png)
+
+![分模块技术栈图](../assets/embla-carousel/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

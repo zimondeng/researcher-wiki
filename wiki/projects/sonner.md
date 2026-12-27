@@ -16,6 +16,7 @@
 - [系统架构图](../assets/sonner/architecture.png)
 - [流程图](../assets/sonner/flow.png)
 - [时序图](../assets/sonner/sequence.png)
+- [分模块技术栈图](../assets/sonner/tech-stack.png)
 
 ![系统架构图](../assets/sonner/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外接口 | React 组件库（同级依赖 React 18+） | 应用放入统一渲染出口，并在业务里发起提示 | 调用点与渲染点分离 |
-| 状态 | 自研发布订阅；无外部状态库 | 创建、更新、关闭提示，保留有限历史 | 临时 UI 用轻量发布订阅即可 |
-| 渲染 | 统一渲染出口订阅并画列表；默认最多显示约 3 条 | 堆叠、展开、滑动关闭 | 视觉与交互内置，仍可改样式 |
-| 样式 | 随包装附带样式表；也可无样式 | 默认观感开箱即用 | 意见化默认降低接入成本 |
-| 存储 | 仅内存，无数据库、无本地持久化 | 会话内提示 | 不把临时提示当持久数据 |
+模块划分与[系统架构图](../assets/sonner/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/sonner.md)。
+
+[分模块技术栈图](../assets/sonner/tech-stack.png)
+
+![分模块技术栈图](../assets/sonner/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

@@ -14,6 +14,7 @@
 - [系统架构图](../assets/backtesting-py/architecture.png)
 - [流程图](../assets/backtesting-py/flow.png)
 - [时序图](../assets/backtesting-py/sequence.png)
+- [分模块技术栈图](../assets/backtesting-py/tech-stack.png)
 
 ![系统架构图](../assets/backtesting-py/architecture.png)
 
@@ -23,14 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 引擎 | 回测引擎 | 运行回测 / 参数优化 | 一个对象跑完整回测 |
-| 策略 | 策略基类 | 初始化指标，再逐根行情决定买卖 | 使用者只填逻辑 |
-| 经纪商 | 内部模拟经纪商 | 现金、持仓、撮合 | 与策略解耦 |
-| 统计 | 统计计算 | 回撤、收益等 | 跑完再算 |
-| 绘图 | Bokeh（交互图库） | 权益与买卖点 | 可交互检查 |
-| 数据 | pandas 的 OHLCV（开高低收量）行情表 | 输入行情 | 自备数据 |
+模块划分与[系统架构图](../assets/backtesting-py/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/backtesting-py.md)。
+
+[分模块技术栈图](../assets/backtesting-py/tech-stack.png)
+
+![分模块技术栈图](../assets/backtesting-py/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

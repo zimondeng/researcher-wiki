@@ -16,6 +16,7 @@
 - [系统架构图](../assets/react-day-picker/architecture.png)
 - [流程图](../assets/react-day-picker/flow.png)
 - [时序图](../assets/react-day-picker/sequence.png)
+- [分模块技术栈图](../assets/react-day-picker/tech-stack.png)
 
 ![系统架构图](../assets/react-day-picker/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外接口 | React 组件库 | 日历与日期选择 | 嵌入表单/筛选 |
-| 日期引擎 | 日期工具库与时区辅助 | 月视图、区间、时区相关计算 | 日期逻辑复用成熟库 |
-| 展示层 | 月历结构、格式化与读屏文案辅助 | 渲染月历网格 | 可替换格式与文案 |
-| 历法扩展 | 多种历法扩展包 | 非公历场景 | 核心与扩展分离 |
-| 存储 | 无数据库；值在应用状态 | 选中结果 | 库只管选择交互 |
+模块划分与[系统架构图](../assets/react-day-picker/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/react-day-picker.md)。
+
+[分模块技术栈图](../assets/react-day-picker/tech-stack.png)
+
+![分模块技术栈图](../assets/react-day-picker/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

@@ -16,6 +16,7 @@
 - [系统架构图](../assets/input-otp/architecture.png)
 - [流程图](../assets/input-otp/flow.png)
 - [时序图](../assets/input-otp/sequence.png)
+- [分模块技术栈图](../assets/input-otp/tech-stack.png)
 
 ![系统架构图](../assets/input-otp/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外接口 | React 组件（同级依赖 React） | 验证码输入 | 嵌入登录/校验表单 |
-| 输入模型 | 单个隐藏输入 + 多插槽展示 | 键盘、粘贴、焦点 | 输入语义集中，利于移动端与读屏 |
-| 渲染 | 插槽上下文 / 自定义渲染 | 自定义每位外观 | 无样式，视觉自管 |
-| 校验辅助 | 内置数字/字母模式常量 | 限制可输入字符 | 模式用常量表达 |
-| 存储 | 仅组件或表单状态 | 表单值 | 无持久化 |
+模块划分与[系统架构图](../assets/input-otp/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/input-otp.md)。
+
+[分模块技术栈图](../assets/input-otp/tech-stack.png)
+
+![分模块技术栈图](../assets/input-otp/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

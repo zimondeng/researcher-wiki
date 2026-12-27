@@ -14,6 +14,7 @@
 - [系统架构图](../assets/edgartools/architecture.png)
 - [流程图](../assets/edgartools/flow.png)
 - [时序图](../assets/edgartools/sequence.png)
+- [分模块技术栈图](../assets/edgartools/tech-stack.png)
 
 ![系统架构图](../assets/edgartools/architecture.png)
 
@@ -23,16 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 包入口 | 延迟导出（按名称再导入） | 降低导入死锁与启动成本 | 大包的正确性手段 |
-| 实体 | 公司 / 申报主体 | 用代码或名称定位公司 | 统一公司查找体验 |
-| 披露 | 披露文件与披露集合 | 列出、下载、打开披露 | 与实体分层 |
-| 解析 | XBRL（财务标记语言）/ 网页 / 原始报文 | 报表与章节 | 结构化优先 |
-| 网络 | 网络请求库、限速缓存 | 访问 SEC（美国证监会） | 遵守限速与身份 |
-| 存储 | 本地数据目录、可选压缩 | 缓存披露 | 可重复分析 |
-| AI | MCP（让 AI 连接外部工具的接口）意图型工具 | 给 AI 查公司 / 章节 | 工具按意图而非裸接口 |
-| 检索 | 关键词相关度、模糊匹配等 | 公司与全文搜索 | 辅助发现 |
+模块划分与[系统架构图](../assets/edgartools/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/edgartools.md)。
+
+[分模块技术栈图](../assets/edgartools/tech-stack.png)
+
+![分模块技术栈图](../assets/edgartools/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

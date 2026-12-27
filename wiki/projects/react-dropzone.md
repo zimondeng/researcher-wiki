@@ -16,6 +16,7 @@
 - [系统架构图](../assets/react-dropzone/architecture.png)
 - [流程图](../assets/react-dropzone/flow.png)
 - [时序图](../assets/react-dropzone/sequence.png)
+- [分模块技术栈图](../assets/react-dropzone/tech-stack.png)
 
 ![系统架构图](../assets/react-dropzone/architecture.png)
 
@@ -25,12 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外接口 | React 钩子 + 组件 | 拖放/点选文件 | 只解决选择，不解决上传协议 |
-| 事件解析 | 文件事件解析库 | 从拖放/选择/粘贴提取文件 | 复杂拖放数据交给专用小库 |
-| 类型过滤 | 接受规则库 | 按类型过滤 | 复用网页接受类型语义 |
-| 存储 | 无；应用自行上传 | 本地文件对象 | 关注点分离 |
+模块划分与[系统架构图](../assets/react-dropzone/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/react-dropzone.md)。
+
+[分模块技术栈图](../assets/react-dropzone/tech-stack.png)
+
+![分模块技术栈图](../assets/react-dropzone/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

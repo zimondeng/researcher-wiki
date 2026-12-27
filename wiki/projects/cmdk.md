@@ -16,6 +16,7 @@
 - [系统架构图](../assets/cmdk/architecture.png)
 - [流程图](../assets/cmdk/flow.png)
 - [时序图](../assets/cmdk/sequence.png)
+- [分模块技术栈图](../assets/cmdk/tech-stack.png)
 
 ![系统架构图](../assets/cmdk/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外接口 | React 组合式子组件 | 用子组件拼命令面板 | 命令可跨组件组合声明 |
-| 原始部件 | 无障碍原语与对话框零件 | 焦点与对话框行为 | 复用成熟无障碍能力 |
-| 筛选 | 自研模糊匹配打分 | 按输入过滤命令 | 匹配逻辑内嵌，少依赖 |
-| 状态 | 组件上下文 | 共享搜索词与选中项 | 状态跟组件树走 |
-| 样式 | 无样式 | 视觉完全由使用者提供 | 适合接入设计系统 |
+模块划分与[系统架构图](../assets/cmdk/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/cmdk.md)。
+
+[分模块技术栈图](../assets/cmdk/tech-stack.png)
+
+![分模块技术栈图](../assets/cmdk/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

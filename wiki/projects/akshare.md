@@ -14,6 +14,7 @@
 - [系统架构图](../assets/akshare/architecture.png)
 - [流程图](../assets/akshare/flow.png)
 - [时序图](../assets/akshare/sequence.png)
+- [分模块技术栈图](../assets/akshare/tech-stack.png)
 
 ![系统架构图](../assets/akshare/architecture.png)
 
@@ -23,13 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 接口面 | 大量按资产划分的 Python 函数 | 一个函数对应一类数据 | 发现成本可用注册表降低 |
-| 股票等资产包 | 分目录实现 | A 股 / 港美股 / 基金等 | 按领域拆分，避免单个文件过大 |
-| 请求层 | requests（网络请求库）+ 重试 | 统一网络与限流异常 | 业务函数不重复写重试 |
-| 注册表 | JSON 元数据 | 接口发现与改名提示 | 海量接口的可发现性 |
-| 输出 | pandas 的 DataFrame（表格数据） | 表格结果 | 与量化生态衔接 |
+模块划分与[系统架构图](../assets/akshare/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/akshare.md)。
+
+[分模块技术栈图](../assets/akshare/tech-stack.png)
+
+![分模块技术栈图](../assets/akshare/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

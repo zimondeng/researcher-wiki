@@ -14,6 +14,7 @@
 - [系统架构图](../assets/quantstats/architecture.png)
 - [流程图](../assets/quantstats/flow.png)
 - [时序图](../assets/quantstats/sequence.png)
+- [分模块技术栈图](../assets/quantstats/tech-stack.png)
 
 ![系统架构图](../assets/quantstats/architecture.png)
 
@@ -23,13 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 指标 | numpy / pandas / scipy | 指标计算 | 可单独使用 |
-| 报告 | 网页模板 + 指标表 | tearsheet（绩效体检报告） | 一次生成体检报告 |
-| 绘图 | matplotlib 等 | 可视化 | 与报告可组合 |
-| 工具 | 对齐、下载辅助 | 数据预处理 | 基准对比 |
-| 表格扩展 | 把指标挂到表格方法 | 在表格上直接算指标 | 使用便捷 |
+模块划分与[系统架构图](../assets/quantstats/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/quantstats.md)。
+
+[分模块技术栈图](../assets/quantstats/tech-stack.png)
+
+![分模块技术栈图](../assets/quantstats/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

@@ -16,6 +16,7 @@
 - [系统架构图](../assets/number-flow/architecture.png)
 - [流程图](../assets/number-flow/flow.png)
 - [时序图](../assets/number-flow/sequence.png)
+- [分模块技术栈图](../assets/number-flow/tech-stack.png)
 
 ![系统架构图](../assets/number-flow/architecture.png)
 
@@ -25,12 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 核心 | 网页自定义元素 + 环境探测小依赖 | 数字格式化与滚动过渡 | 框架无关的核心 |
-| 格式化 | 浏览器本地化数字格式化 | 本地化数字样式 | 复用平台能力 |
-| 框架层 | React / Vue 等封装 | 在框架里当组件用 | 核心与框架解耦 |
-| 存储 | 元素属性/组件属性，无数据库 | 展示态 | 纯展示组件 |
+模块划分与[系统架构图](../assets/number-flow/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/number-flow.md)。
+
+[分模块技术栈图](../assets/number-flow/tech-stack.png)
+
+![分模块技术栈图](../assets/number-flow/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

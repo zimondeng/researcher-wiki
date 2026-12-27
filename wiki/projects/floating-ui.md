@@ -16,6 +16,7 @@
 - [系统架构图](../assets/floating-ui/architecture.png)
 - [流程图](../assets/floating-ui/flow.png)
 - [时序图](../assets/floating-ui/sequence.png)
+- [分模块技术栈图](../assets/floating-ui/tech-stack.png)
 
 ![系统架构图](../assets/floating-ui/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 核心计算 | 平台无关坐标计算 | 按方位与中间件算位置 | 可在非网页平台复用 |
-| 中间件 | 偏移、翻转、平移、尺寸、隐藏、箭头等 | 翻转到可见区、避让、箭头对齐 | 定位策略可组合 |
-| 网页平台 | 读矩形、溢出、自动更新 | 接到浏览器布局 | 滚动/缩放时重算 |
-| React 交互 | 交互钩子与焦点辅助 | 浮层打开关闭与解散 | 定位与交互可分开选 |
-| 存储 | 无；每次计算产出坐标 | 瞬时定位 | 不持久化 |
+模块划分与[系统架构图](../assets/floating-ui/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/floating-ui.md)。
+
+[分模块技术栈图](../assets/floating-ui/tech-stack.png)
+
+![分模块技术栈图](../assets/floating-ui/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

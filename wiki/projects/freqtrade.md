@@ -14,6 +14,7 @@
 - [系统架构图](../assets/freqtrade/architecture.png)
 - [流程图](../assets/freqtrade/flow.png)
 - [时序图](../assets/freqtrade/sequence.png)
+- [分模块技术栈图](../assets/freqtrade/tech-stack.png)
 
 ![系统架构图](../assets/freqtrade/architecture.png)
 
@@ -23,16 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 入口 | 命令行子命令 | 交易、回测、下载数据等 | 场景拆分清晰 |
-| 交易核心 | 交易核心 + 工作循环 | 实时循环 | 按状态运行 |
-| 策略 | 策略接口 | 用户策略 | 回测与实盘共用 |
-| 交易所 | CCXT（统一交易所接口库） | 行情与下单 | 含实盘下单 |
-| 持久化 | SQLAlchemy，常见 SQLite | 交易与订单等 | 可换数据库 |
-| 优化 | 回测、Hyperopt（参数搜索） | 参数搜索 | 实验室能力 |
-| 通知 | Telegram / RPC（远程调用）/ 接口 | 远程查看 | 运维向 |
-| 可选 | FreqAI（可选机器学习） | 机器学习辅助 | 不是最小依赖 |
+模块划分与[系统架构图](../assets/freqtrade/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/freqtrade.md)。
+
+[分模块技术栈图](../assets/freqtrade/tech-stack.png)
+
+![分模块技术栈图](../assets/freqtrade/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

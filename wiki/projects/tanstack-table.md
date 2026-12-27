@@ -16,6 +16,7 @@
 - [系统架构图](../assets/tanstack-table/architecture.png)
 - [流程图](../assets/tanstack-table/flow.png)
 - [时序图](../assets/tanstack-table/sequence.png)
+- [分模块技术栈图](../assets/tanstack-table/tech-stack.png)
 
 ![系统架构图](../assets/tanstack-table/architecture.png)
 
@@ -25,13 +26,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 核心 | 无头表格核心 + 内部状态原语 | 列、行模型、功能特性 | 与界面框架无关 |
-| 功能特性 | 表头/行/列及排序、筛选、分页等模块 | 按功能组合 | 功能可组合 |
-| 框架适配 | React 等适配 | 在框架中创建实例 | 渲染完全自管 |
-| 其他框架 | Vue / Solid 等包 | 多框架复用核心 | 一套模型多端 |
-| 存储 | 无数据库；状态在内存，数据在应用 | 表格界面状态 | 服务端数据需应用自接 |
+模块划分与[系统架构图](../assets/tanstack-table/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/tanstack-table.md)。
+
+[分模块技术栈图](../assets/tanstack-table/tech-stack.png)
+
+![分模块技术栈图](../assets/tanstack-table/tech-stack.png)
+
 
 ## 选型理由与可替代方案
 

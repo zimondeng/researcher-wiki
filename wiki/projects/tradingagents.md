@@ -14,6 +14,7 @@
 - [系统架构图](../assets/tradingagents/architecture.png)
 - [流程图](../assets/tradingagents/flow.png)
 - [时序图](../assets/tradingagents/sequence.png)
+- [分模块技术栈图](../assets/tradingagents/tech-stack.png)
 
 ![系统架构图](../assets/tradingagents/architecture.png)
 
@@ -23,16 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 界面 | Ink（终端界面库）+ React | 对话式投研 | 人机协作 |
-| 引擎 | 会话、委派、记忆 | 编排多个代理 | 可恢复会话 |
-| 代理循环 | 步数 / 时间 / 用量上限 | 模型与工具迭代 | 成本可控 |
-| 工具 | 行情、财报、指标、估值等 | 代理取证 | 工具可注册 |
-| 计算 | 本地指标 / 风险 / 筛选 | 少让模型手算 | 数值可靠 |
-| 数据 | Tauric 接口、Yahoo Finance 等 | 外部数据 | 路由统一 |
-| 模型 | 多家模型适配 | 调用大模型 | 可换模型 |
-| 存储 | 本地会话 / 锁 / 日志文件 | 状态与审计 | 不是交易数据库 |
+模块划分与[系统架构图](../assets/tradingagents/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/tradingagents.md)。
+
+[分模块技术栈图](../assets/tradingagents/tech-stack.png)
+
+![分模块技术栈图](../assets/tradingagents/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

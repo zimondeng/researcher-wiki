@@ -14,6 +14,7 @@
 - [系统架构图](../assets/horizon/architecture.png)
 - [流程图](../assets/horizon/flow.png)
 - [时序图](../assets/horizon/sequence.png)
+- [分模块技术栈图](../assets/horizon/tech-stack.png)
 
 ![系统架构图](../assets/horizon/architecture.png)
 
@@ -23,16 +24,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 入口 | 命令行；MCP（让 AI 连接外部工具的接口） | 启动聚合或给其他 AI 当工具 | 同一核心可挂多种入口 |
-| 编排 | 自研编排器 | 串起采集、处理、AI、发布 | 编排与业务模块分开 |
-| 采集 | httpx、feedparser、各源爬虫 | 拉 RSS（订阅源）、新闻、社交等 | 源实现可插拔 |
-| 正文抽取 | Trafilatura（抽网页正文的库）等 | 从链接取正文 | 与采集分开 |
-| AI | Anthropic / OpenAI / Google 等客户端 | 打分、摘要、背景补充 | 多提供方可切换 |
-| 处理 | 去重、过滤、兴趣画像 | 降噪与选题 | 画像配置化 |
-| 发布 | 邮件、Webhook（向指定网址推送消息）、微信等 | 推送日报 | 发布通道可开关 |
-| 存储 | 本地 JSON / Markdown 文件 | 配置、日报、订阅名单 | 个人场景不必上数据库 |
+模块划分与[系统架构图](../assets/horizon/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/horizon.md)。
+
+[分模块技术栈图](../assets/horizon/tech-stack.png)
+
+![分模块技术栈图](../assets/horizon/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

@@ -18,6 +18,7 @@
 - [系统架构图](../assets/agent-reach/architecture.png)
 - [流程图](../assets/agent-reach/flow.png)
 - [时序图](../assets/agent-reach/sequence.png)
+- [分模块技术栈图](../assets/agent-reach/tech-stack.png)
 
 ![系统架构图](../assets/agent-reach/architecture.png)
 
@@ -37,18 +38,12 @@
 
 ## 分模块技术栈
 
-| 模块 | 用到的技术 | 作用 | 值得借鉴 |
-| --- | --- | --- | --- |
-| 对外入口 | Python（一种编程语言）命令行；Skill | 提供命令，并链到常见 Agent 产品 | CLI 与 Skill 一起交付 |
-| 通道层 | 通道 / 动作 / 参数契约 | 声明平台能力与后端列表 | 新平台按同一模板扩展 |
-| 调度器 | 有序后端尝试 + 错误分类回退 | 公开页与站点工具接力 | 区分「要登录」和「可重试」 |
-| 小红书通道 | OpenCLI + 专用浏览器 | 搜索、读笔记、已加载评论 | 复用浏览器登录态 |
-| B站通道 | bili-cli；公开 HTTP 回退 | 搜索、简介、热门、字幕 | 按站点换专用后端 |
-| Reddit 通道 | OpenCLI；可选公开网页保底 | 搜索、读帖+顶评、版块列表 | 公开路径与站内路径并存 |
-| YouTube 通道 | yt-dlp；可选 Whisper（语音转文字） | 简介、搜索、字幕、转写 | 字幕与转写拆开 |
-| 网页保底 | Jina Reader；Exa | 通用搜索与读页 | 识别拦截页，避免假正文 |
-| 本地状态 | state.json；会话目录；私有工具目录 | 账本与登录隔离 | 本地 CLI 不必上业务库 |
-| 结果模型 | 统一 JSON 条目 | 标题、链接、作者、时间、正文、原始字段 | 先稳住可读文本 |
+模块划分与[系统架构图](../assets/agent-reach/architecture.png)一致。给人看的交付为技术栈图；文字拆分见[证据附录中的模块拆分](../evidence/agent-reach.md)。
+
+[分模块技术栈图](../assets/agent-reach/tech-stack.png)
+
+![分模块技术栈图](../assets/agent-reach/tech-stack.png)
+
 
 ## 技术栈选型与可替代方案
 

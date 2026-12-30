@@ -29,3 +29,4 @@
 
 - 新增 Zimo（0.2.0，提交 3df6461e5d8c）项目页、四张可视化图（架构图、流程图、时序图、技术栈图，统一 9 大模块口径）和证据附录。核实主分支已完成 Rust-only Host 迁移并移除旧 TS Host；协议层与编排层离线单测已运行核验，依赖原生 Host 二进制的测试与 evals 因本机 Rust 版本低于 1.100 标为未验证。没有业务需求，第三阶段未做。未改 AGENTS.md、raw/、zimo 仓库和作品集配置。
 - 补充 Zimo（0.2.0，提交 3df6461e5d8c）的 direct 模式（直接执行模式）：项目页新增 direct 模式一节，证据附录新增对应核验记录。origin/main 无新提交，仍以 3df6461 为准。架构图、流程图、技术栈图补充 direct 模式说明，流程图在第 1 步后加入 direct 分支；时序图在脚注说明 direct 模式不经过主脑。按源码确认 zimo 自有 SQLite 库为 3 个（控制面库、编排层会话库、渠道库），图与页面中的“双库”统一改为“三库”。依赖原生控制面二进制的 direct 模式测试与评测因本机 Rust 版本低于 1.100 标为未验证。未改 AGENTS.md、raw/、zimo 仓库和作品集配置。
+- 新增 A2UI（v1.0，提交 93730e57acf2）与 Open Intelligent UI（v0.5.0，提交 a175c8747433）项目页、各自四张可视化图（模块口径与架构图一致）和证据附录；新增专题页 `wiki/topics/zimo-h5-generative-ui.md`（含同类项目 Vue 3 / H5 对比表、Zimo v0.2.0 桥接方案、推荐组合、风险清单与方案架构图）。同步追加研究档案 `/workspace/researcher-archive/`。未改 AGENTS.md、raw/、zimo 仓库和作品集配置。

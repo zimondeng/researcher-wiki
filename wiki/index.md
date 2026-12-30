@@ -31,9 +31,12 @@
 | [Confer](projects/confer.md) | 2026-12-28 | 本地多 Agent（能自己调用工具干活的程序）房间：宿主通过 MCP（让 AI 连接外部工具的接口）把任务交给本机编码 Agent，按席位排队执行并收回最终回答。 |
 
 | [Zimo](projects/zimo.md) | 2026-12-29 | 个人 AI 工程编排器：TypeScript（带类型检查的脚本语言）主脑编排层 + 原生 Rust（高性能系统编程语言）控制面，经 ACP（编码助手会话协议）直连本地多款编码助手，配合 Git（版本管理工具）工作树隔离、人工特权审批与 SQLite（嵌入式数据库）长期记忆。 |
+| [A2UI](projects/a2ui.md) | 2026-12-29 | 面向多端应用的声明式生成式界面协议与框架：智能体流式下发组件与数据描述，客户端按组件目录白名单用原生组件渲染，不执行模型脚本。 |
+| [Open Intelligent UI](projects/open-intelligent-ui.md) | 2026-12-29 | 无固定组件目录的生成式界面框架：大模型按界面开发套件与 DESIGN.md 流式输出类标记语言页面，经容错解析与受限安全表达式引擎后由官方 Vue 3 / React / Web 渲染器原生绘制。 |
 
 ## 其他
 
 - [操作记录](log.md)
 - [前端组件总览图](assets/frontend-components-overview/overview.png)
 - [投资七项目总览图](assets/invest-projects-overview/overview.png)
+- [Zimo 手机端 Vue 3 H5 生成式界面调研与接入方案](topics/zimo-h5-generative-ui.md)

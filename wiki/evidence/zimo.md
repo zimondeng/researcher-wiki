@@ -74,6 +74,56 @@
 
 ---
 
+## 8. direct 模式（直接执行模式）补充核验（2026-12-29）
+
+- 版本基线：`3df6461e5d8c3a6271b79904897ae6a07b6e10dd`（v0.2.0）。`git fetch origin` 后 `origin/main` 仍为该提交，无新提交。
+- 只读分析副本 `/workspace/zimo-archeology/repo`，`git status --short` 为空。
+
+### 8.1 入口
+- 代码已核实：`packages/runner/src/cli/zimo.ts:1702` 读取 `parsed.booleans.has("direct")`。
+- 代码已核实：`packages/runner/src/cli/zimo.ts:1862-1866` `useDirect = direct || Boolean(continueTaskId) || Boolean(workflow) || (!loadedConfig.runner && Boolean(worker))`。
+- 代码已核实：`packages/runner/src/cli/zimo.ts:1871-1896` `useDirect` 为真时动态导入并调用 `runDirectTask`；否则 `:1906` 构造 `PiRunner`。
+- 代码已核实：`packages/runner/src/cli/zimo.ts:1758-1817` `workflow === "parallel"` 分支要求 `--plan-file`，以 `makeHostClient(false)` 调用 `runParallelDirectWorkflow`，不检查 `direct` 标志。
+- 代码已核实：`packages/runner/src/cli/entry.ts:132-133` 帮助文本列出 `[--direct]` 与 `zimo run --direct --continue-task <taskId> --approval <approvalId>`。
+- 代码已核实：`packages/runner/src/cli/zimo.ts:1422` 批准成功后提示下一步 `zimo run --direct --continue-task ...`；`zimo.ts:1229`、`zimo.ts:2720`、`packages/runner/src/agent/pi-runner.ts:207` 在主脑模型未配置时提示可用 `zimo run --direct`。
+- 代码已核实：在 `packages/`、`docs/` 中检索 direct 相关斜杠命令与环境变量，未发现 `/direct` 或 `ZIMO_DIRECT` 之类开关。
+- 代码已核实：`packages/protocol/src/config.ts:111` `runner` 为可选配置，对应上述“未配置主脑模型”条件。
+
+### 8.2 工作流
+- 代码已核实：`packages/runner/src/cli/direct-orchestrator.ts:97-101` 注释：“Deterministic direct orchestrator that drives Host stdio RPCs without requiring an external Runner LLM API key. Supports single bounded tasks and the P0 `AGY plan -> WAITING_USER -> CLI approve -> Codex execute` workflow.”
+- 代码已核实：`:107-109` 有 `continueTaskId` 时进入 `continueApprovedDirectTask`。
+- 代码已核实：`:118-127` `shouldPlanThenCode = workflow === "plan-then-code" || (!noPlan && workflow !== "single" && !worker && (!role || role === "developer"))`。
+- 代码已核实：`:209-313` `runPlanThenCodePhase1` 以 planner 角色、`mode: "read-only"` 派发（`:266-276`），成功后 `:308-313` `requestApproval(..., action: "approve_plan")` 并返回审批结果（状态为等待用户）。
+- 代码已核实：`:129-181` 单步路径：角色默认 `inferRoleFromWorker` 或 `developer`；`:161` `mode = options.mode ?? defaultModeForRole(role)`；`:93-95` developer 默认 `workspace-write`，其他角色 `read-only`。单步派发未设置 `requireApproval`。
+- 代码已核实：`:332-420` `continueApprovedDirectTask` 查询任务与审批记录，`:399` 默认 `workspace-write`，`:408-410` 传 `approvalId`、`planVersion`、`requireApproval: true`，`:411-418` 附带 handoff（目标、约束、验收、方案正文或摘要）。
+- 代码已核实：`:604-607` 注释：并行分支在同一 `runId` 下并发，可选汇总任务；`:620-623` 分支默认角色 researcher；`:655-715` 并发派发并透传 worktree/依赖/排队参数；`:765-777` 默认 `requireAllBranches` 为真，汇总默认 `read-only`。
+- 代码已核实：direct-orchestrator 对 Host 的调用只有 `listWorkers`、`createTask`、`dispatchTask`、`waitForDispatch`、`requestApproval`、`queryTask`（`:116,151,162,183,235,266,278,308,337,370,392,422,616,641,683,697,717,779,805,813,824`），没有 `decideApproval`、`completeTask`、`mergeAuthorize`、`mergeManage` 或 memory 调用。
+
+### 8.3 与默认模式逐项对比
+- 主脑：代码已核实，direct 路径不构造 `PiRunner`（`zimo.ts:1871-1906`）。
+- 审批：代码已核实，`packages/host-rust/src/worker.rs:172-177` 仅当 `mode == "workspace-write" && (version > 0 || p["requireApproval"] == true)` 才要求已批准方案；`packages/host-rust/contract/schema.json` 中 tasks 表 `plan_version INTEGER NOT NULL DEFAULT 0`；`tasks.rs:205` 在 `request_approval` 时把 `plan_version` 设为方案版本。因此新建任务的单步/并行写入不强制审批。推断（置信度高）：先规划后编码因已产生方案版本，续跑时受审批约束，且续跑显式 `requireApproval: true`。
+- 默认模式审批：代码已核实，`packages/runner/src/agent/coordination-prompt.ts:13` 要求在用户或 Host 要求、或高风险/不可逆改动前调用 `request_approval`。推断（置信度中）：默认模式写入是否先审批取决于主脑遵循提示，不是每次写入都强制。
+- 特权边界：代码已核实，`zimo.ts:1868-1869` 注释 “NEVER pass privilegedCli=true for run sessions!” 并以 `makeHostClient(false)` 创建；`zimo.ts:1387-1388` 批准命令使用 `makeHostClient(true)`。
+- 工作树：代码已核实，`packages/host-rust/src/queue.rs:12-16` `isolated` 在写入且（已有记录或 `useWorktree != false` 且位于 Git 仓库）时为真；`zimo.ts:1703-1707` `--no-worktree` 传 false，`--worktree` 传 true。
+- 合并队列：代码已核实，direct 不调用合并相关方法；`entry.ts:138-140` 列出 `complete`、`merge status`、`merge authorize` 为独立命令。
+- 权限守卫与预算：代码已核实，二者位于 Host 派发与 ACP 处理内（`worker.rs:215-236` 预算检查；`acp.rs` 权限守卫），与调用方是 direct 还是主脑无关。推断（置信度高）：direct 不绕过。
+- 记忆：代码已核实，direct 不调用 memory 方法，也不实例化 `SuperagentSessionStore`；Host 在 `tasks.rs:87`、`worker.rs:373,538,702` 等处调用 `self.remember` 记录事件。推断（置信度高）：direct 不加载记忆摘要，但事件仍写入控制面记忆。
+- 渠道：代码已核实，`packages/runner/src/channels/channel-gateway.ts:8,20` 渠道网关依赖 `SuperagentRunner`；direct 为命令行一次性运行。推断（置信度高）：direct 不经过渠道。
+
+### 8.4 适用场景
+- 代码已核实：`direct-orchestrator.ts:97-101` 注释；`docs/superagent-runner.md:24` “Use `--direct --workflow single` for deterministic selection.”
+- 推断（置信度中）：脚本化、可重复派发及未配置主脑模型时适用；需要动态拆解和自动返工时不适用。
+
+### 8.5 测试与 evals
+- 代码已核实：相关用例包括 `runner.test.ts:1082`（direct 规划 → 批准 → 续跑）、`runner.test.ts:1469`（并行 + plan-file + prompt-file）、`worktree-runner-cli.test.ts:86`（工具与 direct 默认工作树一致性）、`worktree-runner-cli.test.ts:164`（CLI 并行写入到授权合并）、`model-routing.test.ts:73,99`（direct 单步路由、并行 direct 路由）、`resilience-reliability.eval.ts:48,257`、`worker-input.eval.ts:20`。
+- 本次运行（`vitest run` runner/model-routing/worktree-runner-cli）：`runner.test.ts:1082` 与 `runner.test.ts:1469` 通过；`worktree-runner-cli.test.ts:86`、`worktree-runner-cli.test.ts:164`、`model-routing.test.ts` 两个用例失败，错误均为 `Rust Host binary not found`，标未验证。
+- 本次运行 evals（resilience-reliability、worker-input）：`worker-input.eval.ts:20` 及 resilience 中 direct 相关用例失败，错误为找不到或无法启动 `zimo-host`，标未验证。本机 `rustc 1.85.1`，低于 `packages/host-rust/Cargo.toml` 要求的 1.100。
+
+### 8.6 SQLite 库数量
+- 代码已核实：`packages/host-rust/src/storage.rs:7` 打开 `state.sqlite`；`packages/runner/src/superagent/session-store.ts:1226-1227` `resolveRunnerDbPath` 返回 `runner.sqlite`；`packages/runner/src/channels/channel-store.ts:70-71` `resolveChannelsDbPath` 返回 `channels.sqlite`。
+- 代码已核实：`packages/runner/src/config/cc-switch.ts:84` 的 `cc-switch.db` 属于外部工具 CC Switch，且 `:248` 以只读方式打开，不计入 zimo 自有库。
+- 结论：zimo 自有 SQLite 数据库为 3 个。此前架构图与部分页面写“双库”，风险条目写“双库”但正文列举了三个库，现统一为“三库”。
+
 ## 竞品来源核对
 
 - **Orca**：https://github.com/stablyai/orca 、https://www.onorca.dev/ （已访问核实：支持用自有订阅并行运行 Claude Code / Codex / Grok / Agy 等，每个工作区独立 Git worktree，支持桌面/移动/远端与 Bots）
